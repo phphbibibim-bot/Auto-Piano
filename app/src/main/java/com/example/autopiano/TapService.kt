@@ -51,7 +51,7 @@ class TapService : AccessibilityService() {
     val token = Any()
     val shown = BooleanArray(2)
     var built = false
-    var mode = 0
+    @JvmField var mode = 0
     var px = 0; var py = 0
     var batches: List<Batch> = emptyList()
     var playing = false; var t0 = 0L
@@ -109,8 +109,8 @@ class TapService : AccessibilityService() {
 
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CH, "오토피아노 패널", NotificationManager.IMPORTANCE_LOW))
-        val f = IntentFilter().apply { addAction(A_TOGGLE); addAction(A_PLAY); addAction(A_CAL) }
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(rx, f, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(rx, f)
+        val flt = IntentFilter().apply { addAction(A_TOGGLE); addAction(A_PLAY); addAction(A_CAL) }
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(rx, flt, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(rx, flt)
         setMode(0)
     }
 
